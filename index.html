@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clingcard 60 otázek</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+#card {
+  background: rgba(0,0,0,0.6);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  cursor: pointer;
+  user-select: none;
+}
+#tip {
+  font-size: 0.9em;
+  margin-top: 15px;
+  opacity: 0.8;
+}
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff4b6e;
+  color: #fff;
+  font-size: 1em;
+  cursor: pointer;
+}
+button:hover {
+  background: #ff1e50;
+}
+</style>
+</head>
+<body>
+
+<div id="card">
+  <div id="question">Klikni na kartičku pro začátek!</div>
+  <div id="tip"></div>
+</div>
+<button onclick="nextCard()">Další kartička</button>
+
+<script>
+const cards = [
+  {q:"Co tě víc vzrušuje: slova nebo dotyky?", tip:"Vyber jednu možnost a zamysli se proč."},
+  {q:"Máš ráda, když tě někdo vede, nebo když máš kontrolu ty?", tip:"Zvaž, co ti dává větší pocit moci."},
+  {q:"Která část těla je u tebe nejcitlivější?", tip:"Neříkej vše nahlas, ale zamysli se, proč."},
+  {q:"Co tě rychleji zahanbí — upřímná otázka nebo přímý pohled?", tip:"Zkus odhadnout, co tě víc vzrušuje."},
+  {q:"Preferuješ pomalé svádění, nebo rychlou akci?", tip:"Přemýšlej, co tě víc baví."},
+  {q:"Které fráze na tebe působí nejsilněji?", tip:"Může to být slovo, tón nebo výraz."},
+  {q:"Jsi spíše o „hře“ nebo o „čisté vášni“?", tip:"Zvaž, co pro tebe momentálně více přitažlivé."},
+  {q:"Co tě může nečekaně vzrušit v běžné situaci?", tip:"Zamysli se, co tě překvapí."},
+  {q:"Máš raději, když tě lehce provokují, nebo když tě přímo „rozpalují“?", tip:"Vyber, co ti dává silnější pocit vzrušení."},
+  {q:"Jaký mužský gest tě okamžitě „vypne“?", tip:"Přemýšlej, co tě odrazuje."},
+  {q:"Co tě více přitahuje — ruce, hlas nebo vůně?", tip:"Zvaž, co tě nejvíce vzrušuje."},
+  {q:"Jaká atmosféra je pro tebe nejvíc vzrušující?", tip:"Ticho, hudba, světlo… co tě dostane do nálady?"},
+  {q:"Máš nějakou věc/oblečení, ve kterém se cítíš maximálně svůdná?", tip:"Přemýšlej, co ti dává sebevědomí."},
+  {q:"Máš ráda, když tě přitahují blíž… náhle nebo pomalu?", tip:"Vyber a vnímej svoje pocity."},
+  {q:"Kdybys si teď mohla přát jednu věc — co by to bylo?", tip:"Mysli na to, co by tě opravdu potěšilo."},
+  {q:"Jaká je tvoje nejjasnější fantazie, o které málokdy někomu říkáš?", tip:"Drž ji v hlavě a pozoruj své pocity."},
+  {q:"O čem častěji přemýšlíš: dominovat nebo se podřídit?", tip:"Co ti více vyhovuje?"},
+  {q:"Jaký je absolutní „trigger“, od kterého máš okamžitě husí kůži?", tip:"Zamysli se nad tím, co tě okamžitě vzruší."},
+  {q:"Stává se, že chceš, aby s tebou bylo trochu drsněji?", tip:"Vnímej, kdy je to pro tebe příjemné."},
+  {q:"Kde na těle je pro tebe ideální místo pro polibky „ne pro všechny“?", tip:"Pomysli na intimní oblasti, které ti přinášejí potěšení."},
+  {q:"Představ si, že ti někdo šeptá do ucha — co bys chtěla slyšet?", tip:"Vyber něco, co tě přitahuje."},
+  {q:"Dala bys přednost dlouhé předehře nebo okamžitému výbuchu?", tip:"Zvaž, co ti přináší větší vzrušení."},
+  {q:"Co je pro tebe „příliš žhavé“, ale přesto neuvěřitelně přitažlivé?", tip:"Zamysli se nad tím, co tě láká."},
+  {q:"Jak odvážnou fotku bys mohla poslat, kdybys byla opravdu naladěná?", tip:"Drž to jen pro sebe nebo promysli bezpečně."},
+  {q:"Jaká je tvoje oblíbená role: svádět nebo být chycena?", tip:"Sleduj, co ti více vyhovuje."},
+  {q:"Máš ráda, když člověk otevřeně ukazuje své touhy?", tip:"Vnímej, jak tě to ovlivňuje."},
+  {q:"Jaké tempo je pro tebe ideální — jemně a pomalu, nebo rychle a sebevědomě?", tip:"Sleduj, co tě víc vzrušuje."},
+  {q:"Co v mužském chování tě nejvíc „rozpálí“?", tip:"Přemýšlej, co má na tebe největší účinek."},
+  {q:"Jak moc se ti líbí, když tě obejmou zezadu?", tip:"Vnímej, zda tě to přitahuje."},
+  {q:"Co bys chtěla slyšet před tím nejžhavějším okamžikem?", tip:"Vyber něco, co tě připraví na další krok."},
+  {q:"Máš ráda, když se testuje tvoje odolnost do maxima?", tip:"Sleduj, kdy je to pro tebe vzrušující."},
+  {q:"Co tě více vzrušuje: hra dominování nebo jemná jistota?", tip:"Zvaž, co ti přináší větší potěšení."},
+  {q:"Co tě vzrušuje víc: náznaky nebo přímé příkazy?", tip:"Vnímej, co tě více stimuluje."},
+  // Nové otázky 34–60
+  {q:"Co tě vzrušuje více — lehká provokace nebo přímočaré vyzvání?", tip:"Pozoruj své reakce."},
+  {q:"Jak reaguješ, když někdo přebírá iniciativu?", tip:"Sleduj, co tě rozproudí."},
+  {q:"Co tě láká: pomalé napětí nebo rychlé rozhodnutí?", tip:"Zvaž, co tě víc baví."},
+  {q:"Máš ráda, když někdo testuje tvou trpělivost?", tip:"Vnímej hranici mezi napětím a komfortem."},
+  {q:"Kdy se cítíš nejvíc přitažlivá — když vedeš nebo když se podřizuješ?", tip:"Sleduj, co tě více baví."},
+  {q:"Co tě více vzrušuje: tajemství nebo otevřená upřímnost?", tip:"Pozoruj, co tě vzrušuje."},
+  {q:"Kdy se ti zrychlí tep — když někdo šeptá, nebo když se dívá?", tip:"Vnímej svoje tělo."},
+  {q:"Jaké gesto tě dokáže okamžitě zaujmout?", tip:"Zamysli se, proč."},
+  {q:"Kdy se cítíš nejvíc na hranici — když je všechno pomalé nebo rychlé?", tip:"Sleduj své napětí."},
+  {q:"Jak moc tě baví hra s mocí a kontrolou?", tip:"Pozoruj své reakce."},
+  {q:"Co tě více vzrušuje: ticho nebo hlasité slovo?", tip:"Vnímej, co tě stimuluje."},
+  {q:"Kdy je pro tebe situace nejvíce napínavá — při čekání nebo při akci?", tip:"Zvaž, co tě více vzrušuje."},
+  {q:"Co tě dokáže rozesmát a zároveň trochu provokovat?", tip:"Sleduj své pocity."},
+  {q:"Jak se cítíš, když někdo ovládá situaci místo tebe?", tip:"Pozoruj, co tě přitahuje."},
+  {q:"Co tě více přitahuje: jemné doteky nebo jistota v gestech?", tip:"Sleduj, co tě vzrušuje."},
+  {q:"Kdy se cítíš nejvíc v napětí — při hře slov, nebo při tichu?", tip:"Zvaž, co tě více baví."},
+  {q:"Co tě víc láká: vyzvání k akci, nebo možnost volby?", tip:"Vnímej své pocity."},
+  {q:"Kdy se cítíš nejvíc vzrušená — když tě někdo provokuje slovně nebo pohledem?", tip:"Sleduj tělo i mysl."},
+  {q:"Co tě dokáže udržet v napětí nejdéle?", tip:"Pozoruj své hranice."},
+  {q:"Máš ráda, když tě někdo jemně „testuje\"?", tip:"Vnímej své reakce."},
+  {q:"Co tě více přitahuje: tajemství nebo otevřená upřímnost?", tip:"Zamysli se, co tě víc baví."},
+  {q:"Jak reaguješ, když někdo jasně ukazuje své touhy?", tip:"Sleduj, co tě více vzrušuje."},
+  {q:"Kdy se cítíš nejvíc živá — při hře, nebo při přímé akci?", tip:"Pozoruj své pocity."},
+  {q:"Co tě více stimuluje: náznaky nebo jasné pokyny?", tip:"Vnímej, co tě více baví."}
+];
+
+function shuffle(array) {
+  for (let i = array.length -1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+let current = 0;
+shuffle(cards);
+
+function nextCard() {
+  const card = document.getElementById("card");
+  const q = document.getElementById("question");
+  const tip = document.getElementById("tip");
+  if(current >= cards.length) {
+    current = 0;
+    shuffle(cards);
+  }
+  q.innerText = cards[current].q;
+  tip.innerText = cards[current].tip;
+  current++;
+}
+
+// Spustit první kartu
+nextCard();
+</script>
+
+</body>
+</html>
